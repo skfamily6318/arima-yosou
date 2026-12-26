@@ -4,48 +4,49 @@
 <title>有馬記念 予想マシン</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="有馬記念2026の勝率と買い目を計算して遊ぶ、個人制作の予想ツールです。">
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Barlow+Condensed:ital,wght@1,700;1,800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Fredoka:wght@600&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#07150d;--ink:#f3f8f1;--soft:#a9bfae;--line:#28402f;--tint:#0d2416;--red:#ff5468;--turf:#17803b;--turf2:#1b8c42}
+:root{color-scheme:light;--bg:#fffafb;--ink:#4a2433;--soft:#7d5565;--line:#f3c9d5;--tint:#ffe6ed;--red:#c2255c;--turf:#c2255c;--turf2:#d9f2d3}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip}
-h1,h2{font-family:"Dela Gothic One","Hiragino Sans",sans-serif;font-weight:400;line-height:1.15;margin:0}
-h1{font-size:clamp(38px,8vw,84px);line-height:1;transform:skewX(-8deg);transform-origin:0 100%}.num,.big,.fig b{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-style:italic;font-weight:800;letter-spacing:0}h2{font-size:clamp(22px,3.4vw,30px)}p{margin:8px 0;max-width:44em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Maru Gothic","Hiragino Sans",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Mochiy Pop One","Hiragino Sans",sans-serif;font-weight:400;line-height:1.15;margin:0}
+h1{font-size:clamp(38px,8vw,84px);line-height:1;}.num,.big,.fig b{font-family:Fredoka,'Zen Maru Gothic',sans-serif;font-weight:600;letter-spacing:0}h2{font-size:clamp(22px,3.4vw,30px)}p{margin:8px 0;max-width:44em}
 .band{padding:clamp(24px,4vw,52px) max(4vw,16px)}.in{max-width:1160px;margin:auto}
-button,input,select{font:inherit;font-size:16px;min-height:44px;border-radius:6px}
+button,input,select{font:inherit;font-size:16px;min-height:44px;border-radius:22px}
 button{cursor:pointer;border:0;padding:0 18px;font-weight:700}
-:focus-visible{outline:3px solid #ffd800;outline-offset:2px}
+:focus-visible{outline:3px solid #2b8fb8;outline-offset:2px}
 .cap{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:900;font-size:14px;border:1px solid #0005;flex:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
 <style>
-.hero{padding-bottom:0;position:relative;overflow:hidden;background:linear-gradient(#030a12,#0b2536 190px,#1d5a55 300px,#0f6a30 301px)}
-.sky{position:absolute;inset:0 0 auto;width:100%;height:302px}
+.hero{padding-top:70px;position:relative;overflow:hidden;background:linear-gradient(#cdebf6 325px,#fff 325px)}
+.sky{position:absolute;inset:0 0 auto;width:100%;height:330px}.awn{position:absolute;inset:0 0 auto;width:1200px;min-width:100%;height:50px}
 .hero .in{position:relative}
-.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 40px;align-items:end;min-height:236px;padding-bottom:22px}
-.top p{margin:14px 0 0;font-weight:700}
-.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pick div{background:#fff;color:#0b1a10;padding:10px 12px;transform:skewX(-8deg);border-bottom:7px solid var(--c)}
-.pick span{display:block;font-weight:900;font-size:14px;line-height:1.3;overflow-wrap:anywhere}.pick .num{font-size:clamp(32px,4.6vw,52px);line-height:1}.pick em{font-style:normal;color:#c8102e;font-size:20px;font-weight:900}
-.go{background:#e5102e;color:#fff}.re{background:#fff;color:#0b1a10}
-.track{border-block:6px solid #fff;margin-inline:calc(max(4vw,16px)*-1);padding-inline:max(4vw,16px);background:repeating-linear-gradient(100deg,var(--turf) 0 90px,var(--turf2) 90px 180px)}
-.lane{display:grid;grid-template-columns:10.4em minmax(0,1fr);align-items:center;height:37px;font-size:14px;font-weight:700;border-bottom:1px solid #ffffff26}
-.run{position:relative;height:100%;margin-right:12px;border-right:5px double #fff}
-.chip{position:absolute;top:0;left:0;display:flex;align-items:center;gap:4px;white-space:nowrap;transition:left .5s}
-.chip svg{width:56px;height:37px;overflow:visible;filter:none}.chip b{font-size:20px;line-height:1}
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px 36px;align-items:end;min-height:226px;padding-bottom:26px}
+.hero h1{color:#c2255c;font-size:clamp(34px,6.4vw,62px);line-height:1.18;text-shadow:3px 0 #fff,-3px 0 #fff,0 3px #fff,0 -3px #fff,2px 2px #fff,-2px 2px #fff,2px -2px #fff,-2px -2px #fff}
+.top p{display:inline-block;margin:14px 0 0;font-weight:700;background:#fff;border-radius:20px;padding:4px 16px}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pick div{background:#fff;border-radius:24px;padding:14px 8px 12px;text-align:center;border:4px solid #f7a8bd}
+.pick span{display:block;font-weight:900;font-size:13px;line-height:1.35;min-height:2.7em;display:grid;place-items:center;overflow-wrap:anywhere}.pick .num{font-size:clamp(30px,4.2vw,46px);line-height:1.05;color:#c2255c}.pick em{font-style:normal;color:#c2255c;font-size:20px;font-weight:900}
+.go{background:#c2255c;color:#fff}.re{background:#ffe6ed;color:#c2255c}
+.track{background:#d9f2d3;border:6px solid #f7a8bd;border-radius:32px;padding:8px 14px 8px 18px}
+.lane{display:grid;grid-template-columns:10.6em minmax(0,1fr);align-items:center;height:40px;font-size:14px;font-weight:700;border-bottom:3px dotted #fff}.lane:last-child{border:0}.lane>span{white-space:nowrap}
+.run{position:relative;height:100%;margin-right:10px;border-right:6px dotted #f7819f}
+.chip{position:absolute;top:0;left:0;display:flex;align-items:center;gap:5px;white-space:nowrap;transition:left .5s}
+.chip svg{width:58px;height:39px;overflow:visible}.chip b{font-size:18px;line-height:1;color:#a01a49}
 .racing .chip svg{animation:g .34s infinite alternate ease-in-out}.racing .lane:nth-child(3n) svg{animation-delay:-.12s}.racing .lane:nth-child(3n+1) svg{animation-delay:-.24s}
-@keyframes g{from{transform:translateY(1px) rotate(-4deg)}to{transform:translateY(-2px) rotate(4deg)}}
-.foot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:16px 0 22px}#res{font-weight:700;flex:1 1 260px}
-@media(max-width:700px){.top{grid-template-columns:minmax(0,1fr)}.sky{height:360px}.hero{background:linear-gradient(#030a12,#0b2536 230px,#1d5a55 358px,#0f6a30 359px)}.lane{font-size:13px}.chip svg{width:46px}.chip b{font-size:17px}}
+@keyframes g{from{transform:translateY(2px) rotate(-5deg)}to{transform:translateY(-4px) rotate(5deg)}}
+.foot{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:18px 0 0}#res{font-weight:700;flex:1 1 260px}
+@media(max-width:700px){.top{grid-template-columns:minmax(0,1fr)}.hero{background:linear-gradient(#cdebf6 395px,#fff 395px)}.sky{height:400px}.track{padding:6px 6px 6px 10px;border-radius:24px}.lane{font-size:13px;letter-spacing:-.06em;grid-template-columns:9.9em minmax(0,1fr)}.chip svg{width:46px}.chip b{font-size:15px}.pick{gap:6px}.pick div{padding:10px 4px}.pick span{font-size:13px}}
 </style>
-<section class="band hero"><svg class="sky" viewBox="0 0 1200 302" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e8fbff" stop-opacity=".42"/><stop offset="1" stop-color="#e8fbff" stop-opacity="0"/></linearGradient></defs>
-<path fill="url(#bm)" d="M620 44 470 302H860ZM1130 60 850 302H1200V120Z"/>
-<path fill="#06161c" d="M0 302V236L120 214 420 206 460 222 640 214 700 190 1090 176 1200 190V302Z"/><path fill="#0d2a30" d="M700 206 1090 192 1200 206V222L1090 208 700 222ZM0 252 120 230 420 222V234L120 244 0 266Z"/>
-<g fill="#06161c"><path d="M616 54h8v170h-8zM1126 70h8v120h-8z"/></g><g fill="#fff"><path d="M588 30h64v7h-64zM588 41h64v7h-64zM1098 46h64v7h-64zM1098 57h64v7h-64z"/></g></svg>
+<section class="band hero"><svg class="sky" viewBox="0 0 1200 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<g fill="#fff" opacity=".85"><path d="M470 120a26 26 0 0 1 48-14 32 32 0 0 1 58 8 22 22 0 0 1 4 43H474a19 19 0 0 1-4-37ZM930 96a22 22 0 0 1 42-10 27 27 0 0 1 48 8 18 18 0 0 1 2 35H934a16 16 0 0 1-4-33Z"/></g>
+<path fill="#eaf7fb" d="M0 250Q200 190 420 240T840 230 1200 236V330H0Z"/><g transform="translate(60 262) scale(0.9)"><path fill="#7fc3a6" d="M0-92 34-40H18L44 0H-44L-18-40H-34Z"/><path fill="#fff" d="M0-92 15-69Q7-62 0-69-7-62-15-69ZM18-40 30-22Q14-12 0-22-14-12-30-22L-18-40Q0-30 18-40Z"/><path fill="#a9745a" d="M-6 0h12v14h-12z"/></g><g transform="translate(150 272) scale(0.65)"><path fill="#7fc3a6" d="M0-92 34-40H18L44 0H-44L-18-40H-34Z"/><path fill="#fff" d="M0-92 15-69Q7-62 0-69-7-62-15-69ZM18-40 30-22Q14-12 0-22-14-12-30-22L-18-40Q0-30 18-40Z"/><path fill="#a9745a" d="M-6 0h12v14h-12z"/></g><g transform="translate(560 268) scale(0.8)"><path fill="#7fc3a6" d="M0-92 34-40H18L44 0H-44L-18-40H-34Z"/><path fill="#fff" d="M0-92 15-69Q7-62 0-69-7-62-15-69ZM18-40 30-22Q14-12 0-22-14-12-30-22L-18-40Q0-30 18-40Z"/><path fill="#a9745a" d="M-6 0h12v14h-12z"/></g><g transform="translate(1090 262) scale(1)"><path fill="#7fc3a6" d="M0-92 34-40H18L44 0H-44L-18-40H-34Z"/><path fill="#fff" d="M0-92 15-69Q7-62 0-69-7-62-15-69ZM18-40 30-22Q14-12 0-22-14-12-30-22L-18-40Q0-30 18-40Z"/><path fill="#a9745a" d="M-6 0h12v14h-12z"/></g><g transform="translate(1170 274) scale(0.7)"><path fill="#7fc3a6" d="M0-92 34-40H18L44 0H-44L-18-40H-34Z"/><path fill="#fff" d="M0-92 15-69Q7-62 0-69-7-62-15-69ZM18-40 30-22Q14-12 0-22-14-12-30-22L-18-40Q0-30 18-40Z"/><path fill="#a9745a" d="M-6 0h12v14h-12z"/></g><path fill="#fff" d="M0 280Q260 240 560 276T1200 270V330H0Z"/><g fill="#fff"><circle cx="0" cy="52" r="2.5"/><circle cx="173" cy="119" r="3.5"/><circle cx="346" cy="186" r="4.5"/><circle cx="519" cy="73" r="2.5"/><circle cx="692" cy="140" r="3.5"/><circle cx="865" cy="207" r="4.5"/><circle cx="1038" cy="94" r="2.5"/><circle cx="11" cy="161" r="3.5"/><circle cx="184" cy="228" r="4.5"/><circle cx="357" cy="115" r="2.5"/><circle cx="530" cy="182" r="3.5"/><circle cx="703" cy="69" r="4.5"/><circle cx="876" cy="136" r="2.5"/><circle cx="1049" cy="203" r="3.5"/><circle cx="22" cy="90" r="4.5"/><circle cx="195" cy="157" r="2.5"/><circle cx="368" cy="224" r="3.5"/><circle cx="541" cy="111" r="4.5"/><circle cx="714" cy="178" r="2.5"/><circle cx="887" cy="65" r="3.5"/><circle cx="1060" cy="132" r="4.5"/><circle cx="33" cy="199" r="2.5"/><circle cx="206" cy="86" r="3.5"/><circle cx="379" cy="153" r="4.5"/><circle cx="552" cy="220" r="2.5"/><circle cx="725" cy="107" r="3.5"/><circle cx="898" cy="174" r="4.5"/><circle cx="1071" cy="61" r="2.5"/><circle cx="44" cy="128" r="3.5"/><circle cx="217" cy="195" r="4.5"/><circle cx="390" cy="82" r="2.5"/><circle cx="563" cy="149" r="3.5"/><circle cx="736" cy="216" r="4.5"/><circle cx="909" cy="103" r="2.5"/></g></svg>
+<svg class="awn" viewBox="0 0 1200 50" preserveAspectRatio="xMinYMin slice" aria-hidden="true"><path fill="#fff" d="M0 0h50v26a25 22 0 0 1-50 0z"/><path fill="#f7819f" d="M50 0h50v26a25 22 0 0 1-50 0z"/><path fill="#fff" d="M100 0h50v26a25 22 0 0 1-50 0z"/><path fill="#f7819f" d="M150 0h50v26a25 22 0 0 1-50 0z"/><path fill="#fff" d="M200 0h50v26a25 22 0 0 1-50 0z"/><path fill="#f7819f" d="M250 0h50v26a25 22 0 0 1-50 0z"/><path fill="#fff" d="M300 0h50v26a25 22 0 0 1-50 0z"/><path fill="#f7819f" d="M350 0h50v26a25 22 0 0 1-50 0z"/><path fill="#fff" d="M400 0h50v26a25 22 0 0 1-50 0z"/><path fill="#f7819f" d="M450 0h50v26a25 22 0 0 1-50 0z"/><path fill="#fff" d="M500 0h50v26a25 22 0 0 1-50 0z"/><path fill="#f7819f" d="M550 0h50v26a25 22 0 0 1-50 0z"/><path fill="#fff" d="M600 0h50v26a25 22 0 0 1-50 0z"/><path fill="#f7819f" d="M650 0h50v26a25 22 0 0 1-50 0z"/><path fill="#fff" d="M700 0h50v26a25 22 0 0 1-50 0z"/><path fill="#f7819f" d="M750 0h50v26a25 22 0 0 1-50 0z"/><path fill="#fff" d="M800 0h50v26a25 22 0 0 1-50 0z"/><path fill="#f7819f" d="M850 0h50v26a25 22 0 0 1-50 0z"/><path fill="#fff" d="M900 0h50v26a25 22 0 0 1-50 0z"/><path fill="#f7819f" d="M950 0h50v26a25 22 0 0 1-50 0z"/><path fill="#fff" d="M1000 0h50v26a25 22 0 0 1-50 0z"/><path fill="#f7819f" d="M1050 0h50v26a25 22 0 0 1-50 0z"/><path fill="#fff" d="M1100 0h50v26a25 22 0 0 1-50 0z"/><path fill="#f7819f" d="M1150 0h50v26a25 22 0 0 1-50 0z"/></svg>
 <div class="in"><div class="top"><div><h1>有馬記念<br>予想マシン</h1><p>12月27日 15:40発走　中山 芝2500m　16頭</p></div><div class="pick" id="pick"></div></div>
 <div class="track" id="track"></div>
-<div class="foot"><button class="go" id="go">1レース走らせる</button><button class="re" id="back">勝率に戻す</button><div id="res" aria-live="polite">馬の位置は勝率を表します。</div></div>
+<div class="foot"><button class="go" id="go">1レース走らせる</button><button class="re" id="back">勝率に戻す</button><div id="res" aria-live="polite">ポニーの位置は勝率を表します。</div></div>
 </div></section>
 
 <style>
@@ -54,7 +55,7 @@ button{cursor:pointer;border:0;padding:0 18px;font-weight:700}
 fieldset{border:0;padding:0;margin:0}legend{font-weight:700;padding:0;margin-bottom:6px}
 .seg button{background:var(--bg);color:var(--ink);border:1px solid var(--line);margin:0 4px 4px 0}
 .seg button[aria-pressed=true]{background:var(--turf);color:#fff;border-color:var(--turf)}
-.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 24px;margin:26px 0 20px}.tl div{border-top:4px solid #fff;padding-top:10px}.tl b{display:block;font-size:21px;font-weight:900}.tl span{display:block;font-size:15px}.tl i{display:block;font-style:normal;font-weight:700;font-size:14px;color:var(--red);margin-top:4px}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 24px;margin:26px 0 20px}.tl div{background:#fff;border-radius:22px;padding:14px 18px}.tl b{display:block;font-size:21px;font-weight:900}.tl span{display:block;font-size:15px}.tl i{display:block;font-style:normal;font-weight:700;font-size:14px;color:var(--red);margin-top:4px}
 .sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 28px}
 .sl label{display:block;font-size:15px}.sl span{float:right;font-weight:700}
 input[type=range]{width:100%;accent-color:var(--turf);min-height:36px}
@@ -77,7 +78,7 @@ input[type=range]{width:100%;accent-color:var(--turf);min-height:36px}
 .h.off{opacity:.45}.h label{font-size:13px;display:flex;align-items:center;justify-content:end;gap:4px;min-height:44px}
 .k{display:none}
 @media(max-width:760px){.h{grid-template-columns:26px 30px minmax(0,1fr) minmax(0,1fr) 104px}.h.hd{display:none}.n{grid-column:3/5}.k{display:block;font-size:13px;font-weight:400;color:var(--soft)}.h .w{grid-column:1/3;text-align:left}.h .o{grid-column:5;grid-row:1}.h .cs{grid-column:5}}
-.b .big{font-size:20px}input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{appearance:none;margin:0}.b input::placeholder{color:#c3d3c6;opacity:1}
+.b .big{font-size:20px}input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{appearance:none;margin:0}.b input::placeholder{color:#7d5565;opacity:1}
 .cs{width:100%;background:var(--tint);color:var(--ink);border:1px solid var(--line);padding:0 6px}
 </style>
 <section class="band"><div class="in"><h2>16頭の評価</h2><p style="font-weight:700" id="at"></p>
@@ -91,8 +92,8 @@ input[type=range]{width:100%;accent-color:var(--turf);min-height:36px}
 .b .kai{text-align:left;display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-weight:700}
 .b.hd{font-size:14px;color:var(--soft);font-weight:700}
 .b input{width:100%;text-align:right;padding:0 8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.b .big{font-size:20px}.b input::placeholder{color:#c3d3c6;opacity:1}
-.sc{display:flex;align-items:center;gap:8px;justify-content:end;font-weight:700}.sc i{flex:1;height:12px;background:var(--line)}.sc i i{display:block;height:100%;background:#fff}
+.b .big{font-size:20px}.b input::placeholder{color:#7d5565;opacity:1}
+.sc{display:flex;align-items:center;gap:8px;justify-content:end;font-weight:700}.sc i{flex:1;height:12px;background:var(--line)}.sc i,.sc i i{border-radius:6px}.sc i i{display:block;height:100%;background:#f7819f}
 @media(max-width:620px){.b{grid-template-columns:28px minmax(0,1fr) 48px 68px 44px 30px;gap:6px;font-size:14px}.b .pos{font-size:24px}.b .cap{width:25px;height:25px;font-size:13px}.b input{padding:0 4px}.sc>i{display:none}}
 </style>
 <section class="band ctl" id="ranking"><div class="in"><h2>買い方別おすすめランキング10</h2>
@@ -102,14 +103,13 @@ input[type=range]{width:100%;accent-color:var(--turf);min-height:36px}
 <div id="bets"></div><p id="rn" style="font-size:15px"></p></div></section>
 
 <style>
-.sim{background:var(--turf);color:#fff}.sim p{color:#fff}
-.sim input,.sim select{background:#fff;color:#10190f;border:0;padding:0 10px}
-.sim .seg button{background:#0d4a20;color:#fff;border-color:#0d4a20}.sim .seg button[aria-pressed=true]{background:#fff;color:#0d4a20}
+.sim{background:#cdebf6}
+.sim input,.sim select{background:#fff;color:var(--ink);border:2px solid #9fd3e6;padding:0 12px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:28px 48px}
-.t2{display:grid;grid-template-columns:minmax(0,1fr) 54px 88px 104px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #ffffff40;text-align:right;font-size:15px}
-.t2>:first-child{text-align:left;display:flex;flex-wrap:wrap;gap:3px;align-items:center}.t2 input{width:100%;text-align:right;padding:0 8px}.t2 input::placeholder{color:#59655a;opacity:1}
+.t2{display:grid;grid-template-columns:minmax(0,1fr) 54px 88px 104px;gap:10px;align-items:center;padding:6px 0;border-bottom:2px dotted #8cc7dd;text-align:right;font-size:15px}
+.t2>:first-child{text-align:left;display:flex;flex-wrap:wrap;gap:3px;align-items:center}.t2 input{width:100%;text-align:right;padding:0 8px}.t2 input::placeholder{color:#7d5565;opacity:1}
 .fig{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-bottom:18px}.fig b{display:block;font-size:clamp(24px,4vw,34px);line-height:1.2;font-weight:900}.fig span{font-size:14px}
-.hb{display:grid;grid-template-columns:8.2em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:14px;height:30px}.hb i{display:block;height:18px;background:#fff;min-width:1px}.hb.lo i{background:#ff9ec4}.hb span:last-child{text-align:right;font-weight:700}
+.hb{display:grid;grid-template-columns:8.2em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:14px;height:30px}.hb i{display:block;height:18px;border-radius:9px;background:#c2255c;min-width:2px}.hb.lo i{background:#fff}.fig b{color:#c2255c}.hb span:last-child{text-align:right;font-weight:700}
 </style>
 <section class="band sim" id="budget"><div class="in"><h2>予算でシミュレーション</h2>
 <p>予算と買い方を決めると、同じ買い方で有馬記念を1万回走らせた結果が出ます。</p>
@@ -215,11 +215,11 @@ function simu(){
  const B=[['はずれ',x=>x===0],['当たっても赤字',x=>x>0&&x<=C],['2倍未満',x=>x>C&&x<2*C],['2〜5倍',x=>x>=2*C&&x<5*C],['5〜10倍',x=>x>=5*C&&x<10*C],['10倍以上',x=>x>=10*C]];
  $('hist').innerHTML=B.map(([l,f],i)=>{const v=o.filter(f).length/N;return`<div class="hb${i<2?' lo':''}"><span>${l}</span><i style="width:${v*100}%"></i><span>${(v*100).toFixed(1)}%</span></div>`}).join('');
  $('mk2').textContent=`平均の回収率は、この予想が正しければ${Math.round(avg/C*100)}%、世間のオッズのほうが正しければ約${Math.round(mk*100)}%です。`}
-const PC=['#fff','#6b7468','#e2001a','#0a5bd3','#ffdf00','#118a3a','#ff8a00','#ff9ec4'],COAT=['#3a1f12','#5a2f18','#24140d','#6b3b1e'];
-const horse=h=>`<svg viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="${COAT[h.no%4]}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M84 42 101 49 114 43M76 45 92 58 105 60M33 42 18 53 5 50M38 46 27 60 12 66"/></g><path fill="${COAT[h.no%4]}" d="M27 34C16 27 10 32 1 27 7 39 16 42 27 43ZM27 34C36 26 62 28 76 30L93 13 96 6 100 11 115 22C118 26 114 30 109 28L101 26 91 42C84 51 70 49 58 48 46 52 34 53 28 47 22 42 23 38 27 34Z"/><path fill="${FC[h.f]}" stroke="#fff" stroke-width="1.6" d="M45 27H67V46H45Z"/><text x="56" y="42" text-anchor="middle" font-size="16" font-weight="900" fill="${FT[h.f]}">${h.no}</text><path fill="#fff" d="M52 27 58 21 70 28 64 32Z"/><path fill="${FC[h.f]}" stroke="#fff" stroke-width="1.6" d="M52 23C54 12 66 7 75 13L84 24 80 26 71 19 62 26Z"/><circle cx="80" cy="9" r="7" fill="${FC[h.f]}" stroke="#fff" stroke-width="1.6"/></svg>`;
+const COAT=[['#fff6ea','#f2b5c4'],['#e3b486','#fff1dc'],['#b77d5f','#ffe0b8'],['#f6dcb8','#c98a5e']];
+const horse=h=>{const[c,m]=COAT[h.no%4],o='stroke="#5a2f3f" stroke-width="2.4" stroke-linejoin="round"';return`<svg viewBox="0 0 124 80" aria-hidden="true"><path d="M38 54 31 71M50 58 46 73M76 58 82 73M88 53 97 69" stroke="#5a2f3f" stroke-width="13" stroke-linecap="round"/><path d="M38 54 31 71M50 58 46 73M76 58 82 73M88 53 97 69" stroke="${c}" stroke-width="8.5" stroke-linecap="round"/><path fill="${m}" ${o} d="M31 38C17 29 9 41 3 53 14 60 27 56 33 48Z"/><path fill="${c}" ${o} d="M30 46C30 32 44 29 60 31 70 32 74 27 79 18 84 7 97 5 106 12 112 17 121 24 120 32 119 40 109 41 102 38 98 47 95 63 76 64H50C37 64 30 58 30 46Z"/><path fill="${m}" ${o} d="M91 6C78 5 70 18 68 32 77 33 84 27 87 17 93 20 99 16 100 10Z"/><path fill="${c}" ${o} d="M88 9 89-1 97 7Z"/><circle cx="104" cy="21" r="3.2" fill="#3b1a28"/><circle cx="105.200" cy="19.800" r="1.100" fill="#fff"/><circle cx="105" cy="31" r="4.200" fill="#ff9db5" opacity=".85"/><rect x="44" y="30" width="27" height="25" rx="8" fill="${FC[h.f]}" ${o}/><text x="57.500" y="49" text-anchor="middle" font-size="18" font-weight="900" fill="${FT[h.f]}">${h.no}</text></svg>`};
 document.querySelectorAll('.chip').forEach((c,i)=>c.innerHTML=horse(H[i])+'<b class="num"></b>');
 const chips=[...document.querySelectorAll('.chip')];
-function lanes(){raced=false;clearTimeout(rt);$('track').classList.remove('racing');$('res').textContent='馬の位置は勝率を表します。';const m=Math.max(...R.p);chips.forEach((c,i)=>{c.style.transition='';c.style.left=`calc((100% - 118px)*${R.p[i]/m})`;c.lastChild.textContent=R.p[i]?pc(R.p[i]):'取消'})}
+function lanes(){raced=false;clearTimeout(rt);$('track').classList.remove('racing');$('res').textContent='ポニーの位置は勝率を表します。';const m=Math.max(...R.p);chips.forEach((c,i)=>{c.style.transition='';c.style.left=`calc((100% - 118px)*${R.p[i]/m})`;c.lastChild.textContent=R.p[i]?pc(R.p[i]):'取消'})}
 function bets(){
  const t=S.tab,L=Object.entries(R.all[t]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]).slice(0,t===0||t===5?16:45).map(([k,p])=>{const o=oddsOf(t,k);return{k,p,...o,e:p*o.o}});
  const f=[x=>x.e*Math.sqrt(x.p),x=>x.p,x=>x.e][S.rk];L.sort((x,y)=>f(y)-f(x));const T=L.slice(0,10),m=f(T[0]);
@@ -229,7 +229,7 @@ function save(){try{localStorage.setItem('arima26',JSON.stringify(S))}catch(e){}
 function draw(){
  R=calc(S);MK=calc({...S,w:{},bias:1,cond:S.cond.map(c=>c==='x'?c:0)});save();
  const rk=R.p.map((p,i)=>i).sort((a,b)=>R.p[b]-R.p[a]),M=['◎','○','▲','△','△'];
- $('pick').innerHTML=rk.slice(0,3).map((i,n)=>`<div style="--c:${PC[H[i].f-1]==='#fff'?'#9aa79c':PC[H[i].f-1]}"><em>${M[n]}</em> <b>${H[i].no}番</b><span>${H[i].name}</span><b class="num">${(R.p[i]*100).toFixed(0)}%</b></div>`).join('');
+ $('pick').innerHTML=rk.slice(0,3).map((i,n)=>`<div><em>${M[n]}</em> <b>${H[i].no}番</b><span>${H[i].name}</span><b class="num">${(R.p[i]*100).toFixed(0)}%</b></div>`).join('');
  rk.forEach(i=>$('list').append($('r'+i)));
  H.forEach((h,i)=>{const r=$('r'+i),q=s=>r.querySelector(s),off=!R.p[i],e=R.p[i]*S.odds[i];
   r.classList.toggle('off',off);q('.mk').textContent=off?'':M[rk.indexOf(i)]||'';
